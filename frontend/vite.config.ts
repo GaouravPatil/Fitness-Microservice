@@ -7,7 +7,6 @@ export default defineConfig(({ mode }) => {
   const proxyTo = (target: string) => ({
     target,
     changeOrigin: true,
-    secure: false,
   })
 
   return {
@@ -17,12 +16,12 @@ export default defineConfig(({ mode }) => {
       port: 3000,
       strictPort: true,
       proxy: {
-        '/api/users': proxyTo(env.VITE_DEV_USER_SERVICE_URL || 'https://localhost:8081'),
+        '/api/users': proxyTo(env.VITE_DEV_USER_SERVICE_URL || 'http://localhost:8081'),
         '/api/activities': proxyTo(
-          env.VITE_DEV_ACTIVITY_SERVICE_URL || 'https://localhost:8082',
+          env.VITE_DEV_ACTIVITY_SERVICE_URL || 'http://localhost:8082',
         ),
         '/api/recommendations': proxyTo(
-          env.VITE_DEV_RECOMMENDATION_SERVICE_URL || 'https://localhost:8083',
+          env.VITE_DEV_RECOMMENDATION_SERVICE_URL || 'http://localhost:8083',
         ),
       },
     },

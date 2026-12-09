@@ -29,7 +29,7 @@ eureka:
   instance:
     hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
     prefer-ip-address: ${EUREKA_PREFER_IP_ADDRESS:false}
-    secure-port-enabled: ${TLS_ENABLED:false}
+    secure-port-enabled: false
     non-secure-port-enabled: ${EUREKA_NON_SECURE_PORT_ENABLED:true}
     secure-port: ${server.port}
     home-page-url: "${EUREKA_SCHEME:http}://${EUREKA_INSTANCE_HOSTNAME:localhost}:${server.port}/"
@@ -61,12 +61,6 @@ app:
 
 server:
   port: ${USERSERVICE_PORT:8081}
-  ssl:
-    enabled: ${TLS_ENABLED:false}
-    key-store: "file:${TLS_CERT_DIR:certs}/userservice.p12"
-    key-store-password: ${TLS_KEYSTORE_PASSWORD:changeit}
-    key-store-type: PKCS12
-    key-alias: userservice
 
 management:
   endpoints:

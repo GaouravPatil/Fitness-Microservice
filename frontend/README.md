@@ -59,9 +59,7 @@ npm run dev
 ```
 
 Open `http://localhost:3000`. Vite proxies `/api/users`, `/api/activities`, and
-`/api/recommendations` to the local HTTPS services and skips verification of the
-self-signed development certificates, so the browser does not need to trust the
-local CA.
+`/api/recommendations` to the local HTTP services.
 
 `VITE_DEV_*` variables only choose the proxy targets; they are not sent to the
 browser. Without a running backend the auth forms render but API actions show an
@@ -109,9 +107,9 @@ in at build time, so rebuild after changing them.
 
 | Variable | Purpose |
 |---|---|
-| `VITE_DEV_USER_SERVICE_URL` | Dev proxy target for `/api/users` (default `https://localhost:8081`) |
-| `VITE_DEV_ACTIVITY_SERVICE_URL` | Dev proxy target for `/api/activities` (default `https://localhost:8082`) |
-| `VITE_DEV_RECOMMENDATION_SERVICE_URL` | Dev proxy target for `/api/recommendations` (default `https://localhost:8083`) |
+| `VITE_DEV_USER_SERVICE_URL` | Dev proxy target for `/api/users` (default `http://localhost:8081`) |
+| `VITE_DEV_ACTIVITY_SERVICE_URL` | Dev proxy target for `/api/activities` (default `http://localhost:8082`) |
+| `VITE_DEV_RECOMMENDATION_SERVICE_URL` | Dev proxy target for `/api/recommendations` (default `http://localhost:8083`) |
 | `VITE_USER_API_URL` | Production users API base; blank means same-origin `/api/users` |
 | `VITE_ACTIVITY_API_URL` | Production activities API base; blank means `/api/activities` |
 | `VITE_RECOMMENDATION_API_URL` | Production recommendations API base; blank means `/api/recommendations` |
